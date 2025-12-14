@@ -121,7 +121,7 @@ const Hero = () => {
             <img
               src={image}
               alt={`Portfolio ${index + 1}`}
-              className="w-full h-full object-cover scale-110"
+              className="w-full h-full object-cover object-center scale-110"
               loading={index === 0 ? 'eager' : 'lazy'}
             />
             
@@ -135,10 +135,10 @@ const Hero = () => {
       </motion.div>
 
       {/* Hero Content - Centered */}
-      <div className="absolute inset-0 flex items-center justify-center z-10">
-        <div className="text-center px-6">
+      <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pt-16 sm:pt-0">
+        <div className="text-center px-4 sm:px-6 max-w-full">
           <motion.h1
-            className="font-display text-2xl md:text-4xl lg:text-5xl text-white font-bold mb-3 tracking-[0.01em]"
+            className="font-display text-xl sm:text-2xl md:text-4xl lg:text-5xl text-white font-bold mb-2 sm:mb-3 tracking-[0.01em]"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -151,7 +151,7 @@ const Hero = () => {
           </motion.h1>
           
           <motion.p
-            className="text-white/90 text-xs md:text-sm lg:text-base font-light tracking-[0.45em] uppercase"
+            className="text-white/90 text-[10px] sm:text-xs md:text-sm lg:text-base font-light tracking-[0.35em] sm:tracking-[0.45em] uppercase"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
@@ -162,10 +162,11 @@ const Hero = () => {
           >
             Photography
           </motion.p>
+        </div>
 
-          {/* Image indicators */}
-          <motion.div
-            className="flex gap-2 justify-center mt-8"
+        {/* Image indicators - positioned near bottom */}
+        <motion.div
+          className="flex gap-1.5 sm:gap-2 justify-center absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{
@@ -190,32 +191,8 @@ const Hero = () => {
                 />
               </button>
             ))}
-          </motion.div>
-        </div>
+        </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          delay: 1.5,
-          duration: prefersReducedMotion ? 0 : 0.6,
-        }}
-      >
-        <motion.div
-          className="w-px h-16 bg-white/30"
-          animate={{
-            scaleY: prefersReducedMotion ? 1 : [1, 1.2, 1],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-      </motion.div>
     </section>
   );
 };

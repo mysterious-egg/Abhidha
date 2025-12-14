@@ -1,14 +1,19 @@
-import CustomCursor from './components/CustomCursor';
-import Header from './components/Header';
-import Hero2 from './components/Hero2';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
 
 function App() {
   return (
-    <div className="relative min-h-screen bg-dark-bg">
-      <CustomCursor />
-      <Header />
-      <Hero2/>
-    </div>
+    <Router>
+      <div className="relative min-h-screen bg-dark-bg">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
